@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGenius | AI Learning Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- LOGIN AND REGISTER -->
+    <section id="authView" class="auth-view">
+        <div class="auth-card">
+            <div class="auth-brand">✦ EduGenius</div>
+            <p class="auth-subtitle">Your personal AI-powered learning companion.</p>
+
+            <div class="auth-tabs">
+                <button type="button" id="showLogin" class="auth-tab active">Login</button>
+                <button type="button" id="showRegister" class="auth-tab">Register</button>
+            </div>
+
+            <form id="loginForm">
+                <h2>Welcome back!</h2>
+                <p>Sign in to continue learning.</p>
+                <label>Email address</label>
+                <input id="loginEmail" type="email" placeholder="Enter your email" required>
+                <label>Password</label>
+                <input id="loginPassword" type="password" placeholder="Enter your password" required>
+                <button class="primary-btn auth-submit" type="submit">Login</button>
+                <p id="loginError" class="auth-error"></p>
+            </form>
+
+            <form id="registerForm" hidden>
+                <h2>Create your account</h2>
+                <p>Start your learning journey today.</p>
+                <label>Full name</label>
+                <input id="registerName" type="text" placeholder="Enter your name" required>
+                <label>Email address</label>
+                <input id="registerEmail" type="email" placeholder="Enter your email" required>
+                <label>Password</label>
+                <input id="registerPassword" type="password" minlength="6" placeholder="At least 6 characters" required>
+                <button class="primary-btn auth-submit" type="submit">Create Account</button>
+                <p id="registerError" class="auth-error"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboardView" class="app" hidden>
+        <aside class="sidebar">
+            <h2 class="logo">✦ EduGenius</h2>
+            <p class="menu-title">MENU</p>
+            <nav>
+                <a class="active" href="#dashboard">▦ Dashboard</a>
+                <a href="#assistant">✧ AI Assistant</a>
+                <a href="#courses">▣ My Courses</a>
+                <a href="#quiz">⚑ Quizzes</a>
+                <a href="#notes">▤ My Notes</a>
+                <a href="#planner">◷ Study Planner</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <button id="themeBtn" type="button">☾ Dark Mode</button>
+                <button id="logoutBtn" type="button">↪ Logout</button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h2>Learning Dashboard</h2>
+                    <p>Welcome back, <strong id="userName">Student</strong>! Continue learning.</p>
+                </div>
+                <div class="profile">
+                    <span>🔔</span>
+                    <div class="avatar" id="userAvatar">S</div>
+                    <strong id="profileName">Student</strong>
+                </div>
+            </header>
+
+            <section id="dashboard">
+                <div class="welcome">
+                    <div>
+                        <span>YOUR LEARNING SPACE</span>
+                        <h1>Learn smarter with AI.</h1>
+                        <p>Your personal AI-powered learning companion.</p>
+                        <a href="#assistant" class="primary-btn">Explore AI Assistant →</a>
+                    </div>
+                    <div class="welcome-icon">🎓</div>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Your Overview</h2>
+                    <span>Live learning statistics</span>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <span>📚</span>
+                        <p>Available Courses</p>
+                        <h2 id="courseCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>📝</span>
+                        <p>My Notes</p>
+                        <h2 id="noteCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>⚑</span>
+                        <p>Quiz Average</p>
+                        <h2 id="quizAverage">0%</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>✓</span>
+                        <p>Pending Tasks</p>
+                        <h2 id="taskCount">0</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section id="courses" class="content-section">
+                <div class="section-heading">
+                    <h2>Available Courses</h2>
+                    <span>Explore your learning options</span>
+                </div>
+                <div class="courses" id="courseList"></div>
+            </section>
+
+            <section id="assistant" class="content-section">
+                <div class="section-heading">
+                    <h2>AI Study Assistant</h2>
+                    <span>Ask your study questions</span>
+                </div>
+                <div class="chat-box">
+                    <div class="chat-header">
+                        <span>✨</span>
+                        <div>
+                            <strong>EduGenius AI</strong>
+                            <small>Your study assistant</small>
+                        </div>
+                    </div>
+                    <div id="messages" class="messages">
+                        <div class="bot-message">Hello! 👋 What would you like to learn today?</div>
+                    </div>
+                    <form id="chatForm">
+                        <input id="question" type="text" placeholder="Ask anything about your studies..." required>
+                        <button type="submit">Send ↑</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="quiz" class="content-section">
+                <div class="section-heading">
+                    <h2>Quick Quiz</h2>
+                    <span>Test your knowledge</span>
+                </div>
+                <div class="quiz-card">
+                    <h3>What does HTML stand for?</h3>
+                    <div id="quizOptions"></div>
+                    <button id="quizSubmit" class="primary-btn" type="button">Submit Answer</button>
+                    <p id="quizResult"></p>
+                </div>
+            </section>
+
+            <section id="notes" class="content-section">
+                <div class="section-heading">
+                    <h2>My Notes</h2>
+                    <span>Save your study notes</span>
+                </div>
+                <div class="notes-card">
+                    <input id="noteTitle" placeholder="Note title" required>
+                    <textarea id="noteContent" placeholder="Write your notes here..." required></textarea>
+                    <button id="saveNote" class="primary-btn" type="button">Save Note</button>
+                    <div id="noteList"></div>
+                </div>
+            </section>
+
+            <section id="planner" class="content-section">
+                <div class="section-heading">
+                    <h2>Study Planner</h2>
+                    <span>Organize your learning</span>
+                </div>
+                <div class="planner-card">
+                    <form id="taskForm">
+                        <input id="taskInput" placeholder="Enter a study task..." required>
+                        <button class="primary-btn" type="submit">Add Task</button>
+                    </form>
+                    <ul id="taskList"></ul>
+                </div>
+            </section>
+
+            <footer>© 2026 EduGenius. Learn smarter, achieve more.</footer>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

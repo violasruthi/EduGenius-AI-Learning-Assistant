@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGenius | AI Learning Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <h2 class="logo">✦ EduGenius</h2>
+
+            <p class="menu-title">MENU</p>
+            <nav>
+                <a class="active" href="#dashboard">▦ Dashboard</a>
+                <a href="#assistant">✧ AI Assistant</a>
+                <a href="#courses">▣ My Courses</a>
+                <a href="#quiz">☷ Quizzes</a>
+                <a href="#notes">▤ My Notes</a>
+                <a href="#planner">◷ Study Planner</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#profile">⚙ Settings</a>
+                <button id="themeBtn">☾ Dark Mode</button>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <h2>Learning Dashboard</h2>
+                    <p>Welcome back! Continue your learning journey.</p>
+                </div>
+                <div class="profile">
+                    <span>🔔</span>
+                    <div class="avatar">S</div>
+                    <strong>Student</strong>
+                </div>
+            </header>
+
+            <section id="dashboard">
+                <div class="welcome">
+                    <div>
+                        <span>YOUR LEARNING SPACE</span>
+                        <h1>Learn smarter with AI.</h1>
+                        <p>Your personal AI-powered learning companion.</p>
+                        <a href="#assistant" class="primary-btn">Explore AI Assistant →</a>
+                    </div>
+                    <div class="welcome-icon">🎓</div>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Your Overview</h2>
+                    <span>Learning statistics</span>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <span>📚</span>
+                        <p>Courses</p>
+                        <h2 id="courseCount">4</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>⏱️</span>
+                        <p>Study Hours</p>
+                        <h2>24.5</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>🏆</span>
+                        <p>Quiz Score</p>
+                        <h2>85%</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>🔥</span>
+                        <p>Study Streak</p>
+                        <h2>7 Days</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section id="courses" class="content-section">
+                <div class="section-heading">
+                    <h2>My Courses</h2>
+                    <span>Continue learning</span>
+                </div>
+                <div class="courses">
+                    <article class="course-card">
+                        <div class="course-icon purple">💻</div>
+                        <h3>Web Development</h3>
+                        <p>HTML, CSS and JavaScript</p>
+                        <div class="progress"><span style="width:75%"></span></div>
+                        <small>75% completed</small>
+                    </article>
+                    <article class="course-card">
+                        <div class="course-icon blue">🧠</div>
+                        <h3>Artificial Intelligence</h3>
+                        <p>Machine learning fundamentals</p>
+                        <div class="progress"><span style="width:50%"></span></div>
+                        <small>50% completed</small>
+                    </article>
+                    <article class="course-card">
+                        <div class="course-icon orange">📊</div>
+                        <h3>Data Structures</h3>
+                        <p>Algorithms and problem solving</p>
+                        <div class="progress"><span style="width:35%"></span></div>
+                        <small>35% completed</small>
+                    </article>
+                </div>
+            </section>
+
+            <section id="assistant" class="content-section">
+                <div class="section-heading">
+                    <h2>AI Study Assistant</h2>
+                    <span>Ask your questions</span>
+                </div>
+
+                <div class="chat-box">
+                    <div class="chat-header">
+                        <span>✨</span>
+                        <div>
+                            <strong>EduGenius AI</strong>
+                            <small>Study assistant</small>
+                        </div>
+                    </div>
+
+                    <div id="messages" class="messages">
+                        <div class="bot-message">
+                            Hello! 👋 I'm your EduGenius study assistant.
+                            What would you like to learn today?
+                        </div>
+                    </div>
+
+                    <form id="chatForm">
+                        <input id="question" type="text" placeholder="Ask anything about your studies..." required>
+                        <button type="submit">Send ↑</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="quiz" class="content-section">
+                <div class="section-heading">
+                    <h2>Quick Quiz</h2>
+                    <span>Test your knowledge</span>
+                </div>
+
+                <div class="quiz-card">
+                    <h3>What does HTML stand for?</h3>
+                    <div id="quizOptions"></div>
+                    <button id="quizSubmit" class="primary-btn">Submit Answer</button>
+                    <p id="quizResult"></p>
+                </div>
+            </section>
+
+            <section id="notes" class="content-section">
+                <div class="section-heading">
+                    <h2>My Notes</h2>
+                    <span>Save your study notes</span>
+                </div>
+                <div class="notes-card">
+                    <input id="noteTitle" placeholder="Note title">
+                    <textarea id="noteContent" placeholder="Write your notes here..."></textarea>
+                    <button id="saveNote" class="primary-btn">Save Note</button>
+                    <div id="noteList"></div>
+                </div>
+            </section>
+
+            <section id="planner" class="content-section">
+                <div class="section-heading">
+                    <h2>Study Planner</h2>
+                    <span>Organize your learning</span>
+                </div>
+                <div class="planner-card">
+                    <form id="taskForm">
+                        <input id="taskInput" placeholder="Enter a study task..." required>
+                        <button class="primary-btn">Add Task</button>
+                    </form>
+                    <ul id="taskList"></ul>
+                </div>
+            </section>
+
+            <footer>© 2026 EduGenius. Learn smarter, achieve more.</footer>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
