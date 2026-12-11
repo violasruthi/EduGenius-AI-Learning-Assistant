@@ -1,103 +1,168 @@
-# eduGenius — AI Learning Assistant (Full Stack)
+# EduGenius – AI Learning Assistant
 
-A beginner-friendly capstone website with frontend, Node.js/Express backend, and a persistent SQLite database.
+EduGenius is a full-stack web-based learning assistant designed to help students organize their studies, manage learning activities, take quizzes, and access learning support through a tutor interface.
 
-## Included functionality
+## Features
 
-- Student registration and login (passwords hashed with bcrypt; JWT authentication)
-- Dashboard statistics loaded from the database
-- Course catalogue seeded into SQLite
-- AI Tutor demo endpoint with sample topic explanations
-- Quiz results stored per student
-- Notes: create, view and delete
-- Study Planner: create, view, complete and delete tasks
-- Responsive frontend for desktop and mobile
+- **Student Authentication:** Register and log in securely.
+- **Student Dashboard:** View learning statistics and activity.
+- **Course Catalogue:** Browse available learning courses.
+- **AI Tutor:** Ask questions and receive educational explanations using a built-in demo knowledge base.
+- **Study Notes:** Create, view, and delete personal notes.
+- **Study Planner:** Add tasks, mark them as completed, and delete them.
+- **Quiz:** Answer questions and save quiz results.
+- **Responsive Design:** Use the application on desktop and mobile screens.
 
-## Requirements
+## Technologies Used
 
-- Node.js 18 or later (LTS recommended)
-- VS Code
+| Area | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | SQLite |
+| Authentication | bcryptjs, JSON Web Tokens |
+| API | REST API |
+| Development Tools | Visual Studio Code, Git, GitHub |
 
-## Run locally
-
-1. Extract the ZIP.
-2. Open the extracted `eduGenius-AI-Learning-Assistant-FullStack` folder in VS Code.
-3. Open VS Code Terminal (**Terminal → New Terminal**).
-4. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-5. Optional: copy `.env.example` to `.env` and change `JWT_SECRET` to a long random value. On PowerShell:
-
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-6. Start the application:
-
-   ```bash
-   npm start
-   ```
-
-7. Open **http://localhost:3000** in your browser.
-8. Create a student account on the sign-in page.
-
-The SQLite database file is created automatically at `data/edugenius.db` on first start. You do not need to install or configure a separate database server.
-
-## Folder structure
+## Project Structure
 
 ```text
-eduGenius-AI-Learning-Assistant-FullStack/
+EduGenius-AI-Learning-Assistant/
+│
 ├── public/
 │   ├── index.html
 │   ├── style.css
-│   └── app.js
-├── data/                 # SQLite DB is created here at runtime
-├── database.js           # Tables and starter course records
-├── server.js             # Express API and authentication
+│   ├── app.js
+│   ├── index-backup.html
+│   ├── style-backup.css
+│   └── app-backup.js
+│
+├── database.js
+├── server.js
 ├── package.json
+├── package-lock.json
 ├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
-## API overview
+## Installation and Setup
+
+### Requirements
+- Node.js 18 or later
+- Git
+- Visual Studio Code
+
+### Steps
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/violasruthi/EduGenius-AI-Learning-Assistant.git
+```
+
+2. Open the project folder:
+
+```bash
+cd EduGenius-AI-Learning-Assistant
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Create a `.env` file from the example:
+
+```bash
+```
+
+For Windows PowerShell, use:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Set a strong, private `JWT_SECRET` in your local `.env` file.
+
+5. Start the application:
+
+```bash
+npm start
+```
+
+For Windows PowerShell, if `npm` is blocked, use:
+
+```powershell
+npm.cmd start
+```
+
+6. Open the application:
+
+http://localhost:3000
+
+7. Register a new student account and start using EduGenius.
+
+## Database
+
+EduGenius uses SQLite for persistent data storage.
+
+The database is created automatically when the application starts.
+
+Database tables include:
+
+- `users`
+- `courses`
+- `notes`
+- `tasks`
+- `quiz_results`
+
+## API Endpoints
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/api/health` | Check API and database |
-| POST | `/api/auth/register` | Create account |
-| POST | `/api/auth/login` | Sign in |
-| GET | `/api/auth/me` | Current student |
-| GET | `/api/dashboard` | Student statistics |
-| GET/POST | `/api/notes` | List or create notes |
-| DELETE | `/api/notes/:id` | Delete a note |
-| GET/POST | `/api/tasks` | List or create tasks |
-| PATCH/DELETE | `/api/tasks/:id` | Complete or delete a task |
-| GET | `/api/courses` | List courses |
-| POST | `/api/quiz-results` | Save quiz result |
-| GET | `/api/quiz-results` | View recent quiz results |
-| POST | `/api/tutor` | Get demo tutor response |
+| GET | `/api/health` | Check server health |
+| POST | `/api/auth/register` | Register a student |
+| POST | `/api/auth/login` | Student login |
+| GET | `/api/auth/me` | Get current user |
+| GET | `/api/dashboard` | Get dashboard statistics |
+| GET | `/api/courses` | Get courses |
+| GET / POST | `/api/notes` | View and create notes |
+| DELETE | `/api/notes/:id` | Delete notes |
+| GET / POST | `/api/tasks` | View and create tasks |
+| PATCH / DELETE | `/api/tasks/:id` | Update and delete tasks |
+| POST | `/api/quiz-results` | Save quiz results |
+| GET | `/api/quiz-results` | View quiz results |
+| POST | `/api/tutor` | Get a tutor response |
 
-Protected endpoints require `Authorization: Bearer <token>`.
+Protected API endpoints require a valid Bearer token.
 
-## Database tables
+## Important Note
 
-- `users` — student account details and password hash
-- `courses` — starter course catalogue
-- `notes` — each student's notes
-- `tasks` — study tasks, due dates and completion status
-- `quiz_results` — quiz scores and subjects
+The current AI Tutor uses a small built-in demo knowledge base. It does not connect to a live AI model yet. A live AI provider can be integrated in a future version.
 
-## Important AI note
+## Security
 
-The AI Tutor is a **demo implementation** with a small built-in knowledge base. It does not connect to a live AI model. To make it a real AI tutor, integrate an AI provider from the backend `/api/tutor` route. Keep the provider API key in the server-side `.env` file; never put secret keys in `public/app.js`.
+- Passwords are hashed before storage.
+- Authentication uses JSON Web Tokens.
+- Secret keys should be stored in the local `.env` file.
+- Never upload `.env` files, passwords, or API keys to GitHub.
 
-## Troubleshooting
+## Future Enhancements
 
-- If port 3000 is busy, set `PORT=3001` in `.env` and restart; then open `http://localhost:3001`.
-- If `npm install` fails while installing `better-sqlite3`, install the current Node.js LTS release and retry `npm install`.
-- Do not open `public/index.html` directly as a file. Start the Node server and visit `http://localhost:3000`.
-- The database persists in `data/edugenius.db`. Keep this file private and do not commit it to a public GitHub repository.
+- Integration with a live AI model.
+- More courses and interactive lessons.
+- More quiz questions and subjects.
+- Student progress tracking and reports.
+- Improved learning recommendations.
+
+## Author
+
+**M. Snehasruthi**
+
+## Project
+
+**EduGenius – AI Learning Assistant**
+
+A web-based platform created to support students in managing and improving their learning activities.
