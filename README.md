@@ -166,3 +166,4 @@ The current AI Tutor uses a small built-in demo knowledge base. It does not conn
 **EduGenius – AI Learning Assistant**
 
 A web-based platform created to support students in managing and improving their learning activities.
+
